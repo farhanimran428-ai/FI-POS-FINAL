@@ -1,0 +1,6 @@
+{
+  "name": "Farhan Imran POS (FI POS)",
+  "description": "Offline-first Android retail Point of Sale app with Firebase Firestore persistent database, bilingual English/Urdu support, PKR currency, Customer Khata Book, inventory import, and Bluetooth/OTG thermal printing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

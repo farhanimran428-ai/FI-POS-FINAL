@@ -1,0 +1,734 @@
+{
+  "entities": {
+    "Business": {
+      "title": "Business",
+      "description": "Root retail shop workspace profile, stock mode, thermal printer, WhatsApp click-to-chat sharing, and staff permissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "nameUrdu": { "type": "string", "maxLength": 160 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerPhone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "businessType": { "type": "string", "maxLength": 120 },
+        "currency": { "type": "string", "enum": ["PKR"] },
+        "timezone": { "type": "string", "enum": ["Asia/Karachi"] },
+        "stockManagementEnabled": { "type": "boolean" },
+        "insufficientStockPolicy": { "type": "string", "enum": ["block", "warn", "allow"] },
+        "approvalStatus": { "type": "string", "enum": ["approved", "pending", "suspended", "rejected"] },
+        "taxRatePercent": { "type": "number" },
+        "defaultInvoiceLanguage": { "type": "string", "enum": ["en", "ur", "bilingual"] },
+        "urduNumeralsEnabled": { "type": "boolean" },
+        "receiptWidth": { "type": "string", "enum": ["58mm", "80mm", "a4"] },
+        "receiptHeader": { "type": "string", "maxLength": 400 },
+        "receiptHeaderUrdu": { "type": "string", "maxLength": 400 },
+        "receiptFooter": { "type": "string", "maxLength": 400 },
+        "receiptFooterUrdu": { "type": "string", "maxLength": 400 },
+        "printerConfig": { "type": "object" },
+        "whatsappConfig": { "type": "object" },
+        "staffPermissions": { "type": "object" },
+        "setupCompleted": { "type": "boolean" },
+        "autoSyncIntervalSec": { "type": "number" },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "name",
+        "ownerName",
+        "currency",
+        "timezone",
+        "stockManagementEnabled",
+        "insufficientStockPolicy",
+        "approvalStatus",
+        "setupCompleted",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Shop branch location for Android multi-branch stock and billing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameUrdu": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 250 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "name", "code", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product catalog category in English and Urdu.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameUrdu": { "type": "string", "maxLength": 100 },
+        "color": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "name", "nameUrdu", "color", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory catalog item with branch stock map, Urdu name, pricing tiers, and barcode.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 80 },
+        "barcode": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "nameUrdu": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 600 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "minSellingPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "taxPercent": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "minStockAlert": { "type": "number" },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "trackStock": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "importBatchId": { "type": "string", "maxLength": 128 },
+        "stockByBranch": { "type": "object" },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "syncStatus": { "type": "string", "enum": ["synced", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "businessId",
+        "name",
+        "sellingPrice",
+        "purchasePrice",
+        "wholesalePrice",
+        "unit",
+        "minStockAlert",
+        "stockByBranch",
+        "sourceDevice",
+        "syncStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Shop customer account with Khata credit balance and contact details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "nameUrdu": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 250 },
+        "openingBalance": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "totalPurchases": { "type": "number" },
+        "totalPayments": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "lastTransactionAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "businessId",
+        "name",
+        "openingBalance",
+        "creditLimit",
+        "totalPurchases",
+        "totalPayments",
+        "balanceDue",
+        "totalSpent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "KhataLedgerEntry": {
+      "title": "KhataLedgerEntry",
+      "description": "Immutable Customer Khata Book double-entry transaction record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "txNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "entryType": { "type": "string", "enum": ["opening_balance", "credit_sale", "payment", "adjustment", "reversal"] },
+        "description": { "type": "string", "maxLength": 400 },
+        "debit": { "type": "number" },
+        "credit": { "type": "number" },
+        "runningBalance": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 32 },
+        "referenceInvoiceNumber": { "type": "string", "maxLength": 64 },
+        "referenceSaleId": { "type": "string", "maxLength": 128 },
+        "reversedEntryId": { "type": "string", "maxLength": 128 },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "clientCreatedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "idempotencyKey",
+        "businessId",
+        "branchId",
+        "customerId",
+        "customerName",
+        "txNumber",
+        "entryType",
+        "description",
+        "debit",
+        "credit",
+        "runningBalance",
+        "sourceDevice",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Wholesale supplier account with payable balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "company": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "balancePayable": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "name", "balancePayable", "createdAt", "updatedAt"]
+    },
+    "SaleRecord": {
+      "title": "SaleRecord",
+      "description": "Completed or held POS sale invoice with item snapshot and payment details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "branchName": { "type": "string", "maxLength": 120 },
+        "branchNameUrdu": { "type": "string", "maxLength": 120 },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 140 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "jazzcash", "easypaisa", "credit", "split", "bank_transfer"] },
+        "invoiceLanguage": { "type": "string", "enum": ["en", "ur", "bilingual"] },
+        "status": { "type": "string", "enum": ["completed", "held", "returned", "partial_return"] },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "stockTrackedAtSale": { "type": "boolean" },
+        "syncStatus": { "type": "string", "enum": ["synced", "pending"] },
+        "operatorId": { "type": "string", "maxLength": 128 },
+        "cashierName": { "type": "string", "maxLength": 120 },
+        "clientCreatedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "idempotencyKey",
+        "businessId",
+        "branchId",
+        "invoiceNumber",
+        "customerName",
+        "items",
+        "totalAmount",
+        "paidAmount",
+        "balanceDue",
+        "paymentMethod",
+        "status",
+        "sourceDevice",
+        "stockTrackedAtSale",
+        "syncStatus",
+        "cashierName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PurchaseRecord": {
+      "title": "PurchaseRecord",
+      "description": "Stock purchase bill recorded against a supplier.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "referenceNo": { "type": "string", "maxLength": 64 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "branchId", "supplierId", "items", "totalAmount", "paidAmount", "createdAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Operating expense entry for shop branch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 32 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "branchId", "category", "amount", "date", "createdBy", "createdAt"]
+    },
+    "ReturnRecord": {
+      "title": "ReturnRecord",
+      "description": "Immutable customer return and refund record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "saleId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "quantity": { "type": "number" },
+        "refundAmount": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "restocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "branchId", "saleId", "productId", "quantity", "refundAmount", "restocked", "createdAt"]
+    },
+    "StockAdjustment": {
+      "title": "StockAdjustment",
+      "description": "Immutable manual stock audit or transfer adjustment log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "delta": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "branchId", "productId", "delta", "reason", "createdBy", "createdAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Shop operator role and permission profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "manager", "cashier"] },
+        "branchIds": { "type": "array" },
+        "canAdjustKhata": { "type": "boolean" },
+        "canEditPrices": { "type": "boolean" },
+        "canAuthorizeZeroPrice": { "type": "boolean" },
+        "canManageWhatsAppSharing": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "name", "email", "role", "branchIds", "active", "createdAt", "updatedAt"]
+    },
+    "PriceOverrideAuditEntry": {
+      "title": "PriceOverrideAuditEntry",
+      "description": "Immutable checkout price override log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceId": { "type": "string", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "originalPrice": { "type": "number" },
+        "modifiedPrice": { "type": "number" },
+        "operatorId": { "type": "string", "maxLength": 128 },
+        "operatorName": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "businessId",
+        "invoiceId",
+        "invoiceNumber",
+        "productId",
+        "originalPrice",
+        "modifiedPrice",
+        "operatorId",
+        "operatorName",
+        "sourceDevice",
+        "createdAt"
+      ]
+    },
+    "ImportTemplate": {
+      "title": "ImportTemplate",
+      "description": "Saved column mapping template for inventory migration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mappings": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "name", "mappings", "createdAt", "updatedAt"]
+    },
+    "ImportDraft": {
+      "title": "ImportDraft",
+      "description": "Pre-import editable staging workspace draft.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "maxLength": 32 },
+        "extractionMethod": { "type": "string", "maxLength": 120 },
+        "stage": { "type": "number" },
+        "rawHeaders": { "type": "array" },
+        "rawRows": { "type": "array" },
+        "columnMappings": { "type": "object" },
+        "settings": { "type": "object" },
+        "rows": { "type": "array" },
+        "notes": { "type": "array" },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "updatedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "businessId",
+        "fileName",
+        "fileType",
+        "stage",
+        "columnMappings",
+        "settings",
+        "rows",
+        "sourceDevice",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ImportBatchRecord": {
+      "title": "ImportBatchRecord",
+      "description": "Committed inventory import batch with rollback snapshots.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchCode": { "type": "string", "maxLength": 64 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "maxLength": 32 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "branchName": { "type": "string", "maxLength": 120 },
+        "totalExtracted": { "type": "number" },
+        "importedCount": { "type": "number" },
+        "updatedCount": { "type": "number" },
+        "skippedCount": { "type": "number" },
+        "failedCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "completed_with_warnings", "rolled_back", "partial_rollback", "failed"] },
+        "errors": { "type": "array" },
+        "settingsSnapshot": { "type": "object" },
+        "originalRowsSnapshot": { "type": "array" },
+        "createdProductIds": { "type": "array" },
+        "updatedProductSnapshots": { "type": "array" },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "rolledBackAt": { "type": "string", "maxLength": 64 },
+        "rollbackNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "businessId",
+        "batchCode",
+        "fileName",
+        "branchId",
+        "status",
+        "createdProductIds",
+        "updatedProductSnapshots",
+        "sourceDevice",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPersonalizationPreferences": {
+      "title": "UserPersonalizationPreferences",
+      "description": "Per-staff theme, POS layout, dashboard, navigation, and receipt settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeProfileId": { "type": "string", "maxLength": 128 },
+        "themeId": { "type": "string", "maxLength": 40 },
+        "posLayout": { "type": "string", "maxLength": 40 },
+        "dashboard": { "type": "object" },
+        "navigation": { "type": "object" },
+        "productDisplay": { "type": "object" },
+        "fontDisplay": { "type": "object" },
+        "salesScreen": { "type": "object" },
+        "receipt": { "type": "object" },
+        "syncAcrossDevices": { "type": "boolean" },
+        "deviceLocalOnly": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "ownerUid",
+        "businessId",
+        "themeId",
+        "posLayout",
+        "dashboard",
+        "navigation",
+        "productDisplay",
+        "fontDisplay",
+        "salesScreen",
+        "receipt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PersonalizationProfile": {
+      "title": "PersonalizationProfile",
+      "description": "Named customization preset profile for a staff member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "isDefault": { "type": "boolean" },
+        "preferences": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "userId", "name", "preferences", "createdAt", "updatedAt"]
+    },
+    "AuditLogItem": {
+      "title": "AuditLogItem",
+      "description": "Immutable activity audit trail record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actor": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "actor", "action", "details", "createdAt"]
+    },
+    "BackupEntry": {
+      "title": "BackupEntry",
+      "description": "Backup metadata log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "sizeBytes": { "type": "number" },
+        "recordCount": { "type": "number" },
+        "checksum": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "fileName", "sizeBytes", "recordCount", "checksum", "createdAt"]
+    },
+    "SyncQueueItem": {
+      "title": "SyncQueueItem",
+      "description": "Cloud sync activity item for Android POS operations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "maxLength": 160 },
+        "entityType": { "type": "string", "maxLength": 40 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "sourceDevice": { "type": "string", "enum": ["android"] },
+        "status": { "type": "string", "enum": ["synced", "queued", "failed"] },
+        "retryCount": { "type": "number" },
+        "syncedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessId", "idempotencyKey", "entityType", "entityId", "summary", "sourceDevice", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Root business workspace owned by an authenticated user."
+    },
+    "/businesses/{businessId}/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Shop branches under a business."
+    },
+    "/businesses/{businessId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories under a business."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products catalog under a business."
+    },
+    "/businesses/{businessId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer accounts (contains PII phone/address; owner-restricted)."
+    },
+    "/businesses/{businessId}/khataLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/KhataLedgerEntry" },
+      "description": "Immutable Customer Khata double-entry ledger."
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier records (contains phone PII; owner-restricted)."
+    },
+    "/businesses/{businessId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleRecord" },
+      "description": "Completed POS sales invoices."
+    },
+    "/businesses/{businessId}/heldSales/{heldId}": {
+      "schema": { "$ref": "#/entities/SaleRecord" },
+      "description": "Held carts pending checkout."
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseRecord" },
+      "description": "Supplier purchase bills."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Shop operating expenses."
+    },
+    "/businesses/{businessId}/returns/{returnId}": {
+      "schema": { "$ref": "#/entities/ReturnRecord" },
+      "description": "Customer product returns and refunds."
+    },
+    "/businesses/{businessId}/stockAdjustments/{adjustmentId}": {
+      "schema": { "$ref": "#/entities/StockAdjustment" },
+      "description": "Stock audit and transfer logs."
+    },
+    "/businesses/{businessId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Shop staff members and POS permissions (contains email PII; owner-restricted)."
+    },
+    "/businesses/{businessId}/priceAuditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/PriceOverrideAuditEntry" },
+      "description": "Immutable checkout price override logs."
+    },
+    "/businesses/{businessId}/importTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/ImportTemplate" },
+      "description": "Reusable inventory column mapping templates."
+    },
+    "/businesses/{businessId}/importDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/ImportDraft" },
+      "description": "Editable pre-import inventory staging drafts."
+    },
+    "/businesses/{businessId}/importBatches/{batchId}": {
+      "schema": { "$ref": "#/entities/ImportBatchRecord" },
+      "description": "Committed inventory import batches and rollback snapshots."
+    },
+    "/businesses/{businessId}/userPreferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPersonalizationPreferences" },
+      "description": "Per-staff UI theme and POS layout preferences."
+    },
+    "/businesses/{businessId}/personalizationProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/PersonalizationProfile" },
+      "description": "Named UI personalization profiles."
+    },
+    "/businesses/{businessId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogItem" },
+      "description": "Immutable business audit trail."
+    },
+    "/businesses/{businessId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupEntry" },
+      "description": "Backup metadata entries."
+    },
+    "/businesses/{businessId}/syncQueue/{queueId}": {
+      "schema": { "$ref": "#/entities/SyncQueueItem" },
+      "description": "Android sync activity log."
+    }
+  }
+}
